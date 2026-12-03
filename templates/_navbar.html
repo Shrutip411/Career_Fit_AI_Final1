@@ -1,0 +1,44 @@
+{# Shared navbar. Child templates set {% set active_page = '...' %} before extending content.
+   Marketing pages show Home/About/Features/Contact/Login; app pages show the product links. #}
+{% set ap = active_page|default('home') %}
+{% set app_mode = ap in ['dashboard', 'assessment', 'results', 'career'] %}
+<nav class="navbar navbar-expand-lg fixed-top cf-navbar" aria-label="Main navigation">
+  <div class="container">
+    <a class="cf-brand" href="/" aria-label="Career Fit AI home">
+      <img src="{{ url_for('static', filename='images/logo.svg') }}" alt="" width="36" height="36">
+      <span>Career Fit <b>AI</b></span>
+    </a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+            aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+      <i class="bi bi-list fs-4"></i>
+    </button>
+
+    <div class="collapse navbar-collapse" id="mainNav">
+      {% if app_mode %}
+      <ul class="navbar-nav mx-lg-auto gap-lg-1">
+        <li class="nav-item"><a class="nav-link" href="/">Home</a></li>
+        <li class="nav-item"><a class="nav-link {{ 'active' if ap == 'dashboard' }}" href="/dashboard">Dashboard</a></li>
+        <li class="nav-item"><a class="nav-link {{ 'active' if ap == 'assessment' }}" href="/assessment">Assessment</a></li>
+        <li class="nav-item"><a class="nav-link {{ 'active' if ap == 'results' }}" href="/results">Results</a></li>
+        <li class="nav-item"><a class="nav-link {{ 'active' if ap == 'career' }}" href="/career-details">Careers</a></li>
+      </ul>
+      <div class="nav-actions d-lg-flex align-items-lg-center gap-2">
+        <a class="nav-link d-lg-inline-block" href="/login" data-login-link><i class="bi bi-box-arrow-in-right me-1"></i>Login</a>
+        <a class="btn btn-ai" href="/assessment"><i class="bi bi-stars me-1"></i>Analyze My Career</a>
+      </div>
+      {% else %}
+      <ul class="navbar-nav mx-lg-auto gap-lg-1">
+        <li class="nav-item"><a class="nav-link {{ 'active' if ap == 'home' }}" href="/" data-spy="top">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="/#about" data-spy="about">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="/#features" data-spy="features">Features</a></li>
+        <li class="nav-item"><a class="nav-link" href="/#contact" data-spy="contact">Contact</a></li>
+        <li class="nav-item"><a class="nav-link {{ 'active' if ap == 'login' }}" href="/login" data-login-link>Login</a></li>
+      </ul>
+      <div class="nav-actions d-lg-flex align-items-lg-center gap-2">
+        <a class="btn btn-cf" href="/assessment">Get Started<i class="bi bi-arrow-right ms-1"></i></a>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+</nav>

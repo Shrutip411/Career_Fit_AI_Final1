@@ -1,0 +1,111 @@
+{% extends 'base.html' %}
+{% set active_page = 'assessment' %}
+{% block title %}Student Assessment – Career Fit AI{% endblock %}
+
+{% block content %}
+<div class="container pb-5">
+
+  <header class="page-head">
+    <nav aria-label="breadcrumb"><ol class="breadcrumb mb-1">
+      <li class="breadcrumb-item"><a href="/dashboard">Dashboard</a></li>
+      <li class="breadcrumb-item active" aria-current="page">Assessment</li>
+    </ol></nav>
+    <h1>Student Career Assessment</h1>
+    <p>Enter your CGPA and rate each skill honestly from 0 (no experience) to 10 (expert). The model will rank the careers that fit you best.</p>
+  </header>
+
+  <form id="assessmentForm" novalidate autocomplete="off">
+    <div class="row g-4">
+
+      <!-- ============ left: inputs ============ -->
+      <div class="col-lg-8">
+
+        <!-- Academic info -->
+        <section class="cf-card mb-4" aria-labelledby="acadTitle">
+          <div class="cf-card-head">
+            <h2 id="acadTitle"><i class="bi bi-mortarboard-fill text-primary me-2"></i>Academic Information</h2>
+            <span class="pill gray">Step 1</span>
+          </div>
+          <div class="cf-card-pad">
+            <div class="row g-3">
+              <div class="col-md-7">
+                <label class="form-label" for="studentName">Student Name</label>
+                <input type="text" class="form-control" id="studentName" name="name" placeholder="e.g. Aarav Sharma" maxlength="60" required autocomplete="name">
+                <div class="invalid-feedback" data-error-for="name">Enter your full name (2–60 letters).</div>
+              </div>
+              <div class="col-md-5">
+                <label class="form-label" for="cgpa">CGPA <span class="text-muted-cf fw-normal">(0 – 10)</span></label>
+                <div class="input-group has-validation">
+                  <input type="number" class="form-control" id="cgpa" name="cgpa" placeholder="e.g. 8.5" min="0" max="10" step="0.01" inputmode="decimal" required>
+                  <span class="input-group-text bg-white text-muted-cf">/ 10</span>
+                  <div class="invalid-feedback" data-error-for="cgpa">CGPA must be a number between 0 and 10.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Technical skills -->
+        <section class="cf-card mb-4" aria-labelledby="techTitle">
+          <div class="cf-card-head">
+            <h2 id="techTitle"><i class="bi bi-code-slash text-primary me-2"></i>Technical Skills Rating</h2>
+            <span class="pill gray">Step 2 · 0–10</span>
+          </div>
+          <div class="cf-card-pad"><div class="row g-3" id="technicalSkills"></div></div>
+        </section>
+
+        <!-- Core skills -->
+        <section class="cf-card mb-4" aria-labelledby="coreTitle">
+          <div class="cf-card-head">
+            <h2 id="coreTitle"><i class="bi bi-people-fill text-primary me-2"></i>Professional Skills Rating</h2>
+            <span class="pill gray">Step 3 · 0–10</span>
+          </div>
+          <div class="cf-card-pad"><div class="row g-3" id="coreSkills"></div></div>
+        </section>
+
+        <div id="formAlert" class="alert alert-danger d-none" role="alert"></div>
+
+        <div class="d-flex flex-wrap gap-3 justify-content-between align-items-center">
+          <button type="button" class="btn btn-ghost" id="resetBtn"><i class="bi bi-arrow-counterclockwise me-2"></i>Reset</button>
+          <button type="submit" class="btn btn-ai btn-lg" id="submitBtn"><i class="bi bi-stars me-2"></i>Predict My Career</button>
+        </div>
+      </div>
+
+      <!-- ============ right: live summary ============ -->
+      <aside class="col-lg-4">
+        <div class="summary-sticky">
+          <div class="cf-card cf-card-pad">
+            <h2 class="h6 mb-3">Profile summary</h2>
+            <div class="d-flex align-items-center gap-3 mb-3">
+              <div class="ring lg" id="completionRing" style="--p:0"><span id="completionText">0%</span></div>
+              <div>
+                <div class="fw-bold">Profile completion</div>
+                <small class="text-muted-cf">Name, CGPA and rated skills</small>
+              </div>
+            </div>
+            <div class="mini-row"><span class="text-muted-cf">Skills rated</span><b id="sumRated">0 / 10</b></div>
+            <div class="mini-row"><span class="text-muted-cf">Average skill score</span><b id="sumAvg">–</b></div>
+            <div class="mini-row"><span class="text-muted-cf">Strongest skill</span><b id="sumTop" class="text-end">–</b></div>
+            <div class="mini-row"><span class="text-muted-cf">Draft</span><b id="sumDraft" class="text-success"><i class="bi bi-cloud-check me-1"></i>Auto-saved</b></div>
+          </div>
+          <div class="tip-box mt-3"><i class="bi bi-lightbulb-fill me-1"></i><b>Tip:</b> Honest ratings give better predictions. Rate 0 for skills you have not tried yet.</div>
+          <button type="submit" class="btn btn-cf w-100 mt-3 d-none d-lg-inline-flex justify-content-center" form="assessmentForm"><i class="bi bi-stars me-2"></i>Predict My Career</button>
+        </div>
+      </aside>
+    </div>
+  </form>
+</div>
+
+<!-- Loading overlay shown while Flask computes the prediction -->
+<div class="loading-overlay" id="loadingOverlay" role="status" aria-live="polite" aria-hidden="true">
+  <div class="ai-loader"><span></span><span></span><span></span><i class="bi bi-cpu"></i></div>
+  <div>
+    <h3>Analyzing your profile…</h3>
+    <p id="loadingMsg">Sending your details to the model</p>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/assessment.js') }}"></script>
+{% endblock %}

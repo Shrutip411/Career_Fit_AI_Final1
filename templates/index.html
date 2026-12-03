@@ -1,0 +1,205 @@
+{% extends 'base.html' %}
+{% set active_page = 'home' %}
+{% block title %}Career Fit AI – Discover Your Future Career with AI{% endblock %}
+
+{% block content %}
+
+<!-- ============================== HERO ============================== -->
+<section class="hero" id="top">
+  <div class="container">
+    <div class="row align-items-center gy-5 gx-lg-5">
+      <div class="col-lg-6">
+        <span class="pill violet reveal"><span class="dot"></span>AI-powered career guidance</span>
+        <h1 class="reveal" data-delay="1">Discover Your Future Career with <span class="text-gradient">AI</span></h1>
+        <p class="lead reveal" data-delay="2">Analyze your academic performance and skills to discover the career path that matches your potential.</p>
+        <div class="d-flex flex-wrap gap-3 mt-4 reveal" data-delay="3">
+          <a href="/assessment" class="btn btn-ai btn-lg"><i class="bi bi-stars me-2"></i>Get Started</a>
+          <a href="/#how-it-works" class="btn btn-ghost btn-lg"><i class="bi bi-play-circle me-2"></i>How it works</a>
+        </div>
+        <div class="hero-meta reveal" data-delay="3">
+          <span><i class="bi bi-check-circle-fill"></i>Takes about 2 minutes</span>
+          <span><i class="bi bi-check-circle-fill"></i>10 skills assessed</span>
+          <span><i class="bi bi-check-circle-fill"></i>Top 3 career matches</span>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <div class="hero-art reveal" data-delay="2">
+          <img src="{{ url_for('static', filename='images/hero-illustration.svg') }}" alt="Illustration of a student profile feeding an AI network that points to career paths" width="600" height="520">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================= FEATURES ============================= -->
+<section class="section" id="features">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow"><i class="bi bi-lightning-charge-fill"></i>Features</span>
+      <h2>Everything you need to choose with confidence</h2>
+      <p>From your first skill rating to a personalised learning roadmap, Career Fit AI guides every step of the decision.</p>
+    </div>
+    <div class="row g-4">
+      {% set features = [
+        ('bi-cpu', 'Smart Career Prediction', 'A Random Forest classifier evaluates your CGPA and skill ratings together to rank the careers that fit you best.', ''),
+        ('bi-sliders', 'Interactive Skill Assessment', 'Rate ten technical and professional skills with intuitive sliders and see your level update instantly.', 'violet'),
+        ('bi-bar-chart-line', 'Top 3 Recommendations', 'Get your three best-fit careers with real suitability percentages from the model and a comparison chart.', 'green'),
+        ('bi-signpost-split', 'Learning Roadmaps', 'Every career includes required skills, key competencies, opportunities and a step-by-step roadmap.', ''),
+        ('bi-speedometer2', 'Student Dashboard', 'Track your profile completion, skills evaluated and recent prediction history in one place.', 'violet'),
+        ('bi-phone', 'Fully Responsive', 'A clean interface that works smoothly on desktop, tablet and mobile devices.', 'green')
+      ] %}
+      {% for icon, title, text, tone in features %}
+      <div class="col-md-6 col-lg-4 reveal" data-delay="{{ loop.index0 % 3 + 1 }}">
+        <div class="cf-card cf-card-pad hoverable h-100">
+          <span class="icon-tile {{ tone }} mb-3"><i class="bi {{ icon }}"></i></span>
+          <h3 class="h5 mb-2">{{ title }}</h3>
+          <p class="text-muted-cf mb-0">{{ text }}</p>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- ============================ HOW IT WORKS ============================ -->
+<section class="section section-alt" id="how-it-works">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow"><i class="bi bi-diagram-3-fill"></i>How it works</span>
+      <h2>Three simple steps to career clarity</h2>
+      <p>No sign-up barriers and no long questionnaires — just your marks and an honest self-rating.</p>
+    </div>
+    <div class="row g-4 steps-row">
+      <div class="col-lg-4 reveal" data-delay="1">
+        <div class="cf-card step-card hoverable">
+          <span class="step-num mb-3">1</span>
+          <h3 class="h5">Enter Your Details</h3>
+          <p class="text-muted-cf mb-0">Add your name and CGPA, then rate your skills from 0 to 10 across programming, data, web, design and soft skills.</p>
+        </div>
+      </div>
+      <div class="col-lg-4 reveal" data-delay="2">
+        <div class="cf-card step-card hoverable">
+          <span class="step-num mb-3">2</span>
+          <h3 class="h5">Analyze Your Skills</h3>
+          <p class="text-muted-cf mb-0">Our machine-learning model compares your profile with patterns it has learned and scores every career path.</p>
+        </div>
+      </div>
+      <div class="col-lg-4 reveal" data-delay="3">
+        <div class="cf-card step-card hoverable">
+          <span class="step-num mb-3">3</span>
+          <h3 class="h5">Discover Your Career</h3>
+          <p class="text-muted-cf mb-0">See your top three matches with suitability scores, then explore required skills and a learning roadmap.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================ ABOUT ================================ -->
+<section class="section" id="about">
+  <div class="container">
+    <div class="row align-items-center gy-5 gx-lg-5">
+      <div class="col-lg-6 reveal">
+        <span class="eyebrow"><i class="bi bi-info-circle-fill"></i>About Career Fit AI</span>
+        <h2 class="mt-2 mb-3" style="font-size:clamp(1.7rem,3vw,2.3rem)">Guidance that starts with your own data</h2>
+        <p class="text-muted-cf">Choosing a career is one of the biggest decisions a student makes, yet most guidance is generic. Career Fit AI is a final-year project that uses a trained Random Forest model to turn your academic performance and self-rated skills into personalised, explainable career recommendations.</p>
+        <ul class="check-list mt-4">
+          <li><i class="bi bi-check-circle-fill"></i><span>Predictions are produced by the project's trained model — the interface only displays them.</span></li>
+          <li><i class="bi bi-check-circle-fill"></i><span>Covers seven in-demand careers from Data Analyst to UI/UX Designer.</span></li>
+          <li><i class="bi bi-check-circle-fill"></i><span>Practical next steps, not just a label.</span></li>
+        </ul>
+        <a href="/assessment" class="btn btn-cf mt-4">Start your assessment<i class="bi bi-arrow-right ms-2"></i></a>
+      </div>
+      <div class="col-lg-6 reveal" data-delay="2">
+        <div class="row g-3">
+          <div class="col-6"><div class="cf-card about-stat hoverable"><b>10</b><span>Skills assessed</span></div></div>
+          <div class="col-6"><div class="cf-card about-stat hoverable"><b>7</b><span>Career paths covered</span></div></div>
+          <div class="col-6"><div class="cf-card about-stat hoverable"><b>Top 3</b><span>Ranked recommendations</span></div></div>
+          <div class="col-6"><div class="cf-card about-stat hoverable"><b>RF</b><span>Random Forest model</span></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== CTA band ============================== -->
+<section class="section-sm">
+  <div class="container">
+    <div class="cta-band reveal">
+      <h2>Ready to find your best-fit career?</h2>
+      <p>Rate your skills, get your top three matches and see exactly what to learn next.</p>
+      <a href="/assessment" class="btn btn-light-cf btn-lg"><i class="bi bi-stars me-2 text-primary"></i>Predict My Career</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== CONTACT ============================== -->
+<section class="section" id="contact">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow"><i class="bi bi-chat-heart-fill"></i>Contact</span>
+      <h2>Questions or feedback?</h2>
+      <p>Send us a message — it opens in your email app, ready to send.</p>
+    </div>
+    <div class="row g-4 justify-content-center">
+      <div class="col-lg-4 reveal">
+        <div class="d-grid gap-3">
+          <div class="cf-card contact-item"><span class="icon-tile sm"><i class="bi bi-envelope"></i></span><div><small>Email</small><a href="mailto:contact@careerfit.example" class="fw-semibold">contact@careerfit.example</a></div></div>
+          <div class="cf-card contact-item"><span class="icon-tile sm violet"><i class="bi bi-mortarboard"></i></span><div><small>Project</small><span class="fw-semibold">Final Year Project</span></div></div>
+          <div class="cf-card contact-item"><span class="icon-tile sm green"><i class="bi bi-geo-alt"></i></span><div><small>Institution</small><span class="fw-semibold">Your College / University</span></div></div>
+        </div>
+      </div>
+      <div class="col-lg-6 reveal" data-delay="2">
+        <form id="contactForm" class="cf-card cf-card-pad" novalidate data-contact-email="contact@careerfit.example">
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label class="form-label" for="cName">Your name</label>
+              <input type="text" class="form-control" id="cName" required minlength="2" autocomplete="name">
+              <div class="invalid-feedback">Please enter your name.</div>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label" for="cEmail">Email</label>
+              <input type="email" class="form-control" id="cEmail" required autocomplete="email">
+              <div class="invalid-feedback">Please enter a valid email address.</div>
+            </div>
+            <div class="col-12">
+              <label class="form-label" for="cMsg">Message</label>
+              <textarea class="form-control" id="cMsg" rows="4" required minlength="10"></textarea>
+              <div class="invalid-feedback">Please write at least 10 characters.</div>
+            </div>
+            <div class="col-12"><button class="btn btn-cf" type="submit"><i class="bi bi-send me-2"></i>Send message</button></div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  // Contact form: validate, then open the visitor's email client (no backend needed).
+  (function () {
+    const form = document.getElementById('contactForm');
+    if (!form) return;
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      let ok = true;
+      form.querySelectorAll('input, textarea').forEach(function (el) {
+        const valid = el.checkValidity() && el.value.trim().length > 0;
+        el.classList.toggle('is-invalid', !valid);
+        el.classList.toggle('is-valid', valid);
+        if (!valid) ok = false;
+      });
+      if (!ok) { CareerFit.toast('Please fix the highlighted fields.', 'error'); return; }
+      const to = form.dataset.contactEmail;
+      const subject = encodeURIComponent('Career Fit AI – message from ' + form.cName.value.trim());
+      const body = encodeURIComponent(form.cMsg.value.trim() + '\n\n— ' + form.cName.value.trim() + ' (' + form.cEmail.value.trim() + ')');
+      window.location.href = 'mailto:' + to + '?subject=' + subject + '&body=' + body;
+      CareerFit.toast('Opening your email app…', 'success');
+      form.reset(); form.querySelectorAll('.is-valid').forEach(function (el) { el.classList.remove('is-valid'); });
+    });
+    form.addEventListener('input', function (e) { e.target.classList.remove('is-invalid'); });
+  })();
+</script>
+{% endblock %}

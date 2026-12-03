@@ -1,0 +1,142 @@
+{% extends 'base.html' %}
+{% set active_page = 'dashboard' %}
+{% block title %}Student Dashboard – Career Fit AI{% endblock %}
+
+{% block content %}
+<div class="container-xxl py-4 px-lg-4">
+  <div class="d-lg-none mb-3">
+    <button class="btn btn-ghost" type="button" data-bs-toggle="offcanvas" data-bs-target="#appSidebar" aria-controls="appSidebar">
+      <i class="bi bi-layout-sidebar-inset me-2"></i>Menu
+    </button>
+  </div>
+
+  <div class="row g-4">
+    <!-- ================= Sidebar (offcanvas on < lg) ================= -->
+    <div class="col-lg-3 col-xl-2 d-lg-flex">
+      <aside class="offcanvas-lg offcanvas-start app-sidebar w-100" tabindex="-1" id="appSidebar" aria-labelledby="sidebarTitle">
+        <div class="offcanvas-header">
+          <h5 class="offcanvas-title" id="sidebarTitle">Menu</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#appSidebar" aria-label="Close"></button>
+        </div>
+        <div class="offcanvas-body"><div class="sidebar-inner">
+          <div class="side-user">
+            <span class="avatar" id="sideAvatar">S</span>
+            <div class="min-w-0"><div class="fw-bold text-truncate" id="sideName">Student</div><small class="text-muted-cf">Student account</small></div>
+          </div>
+          <div class="side-label" style="margin-top:0">Main</div>
+          <a class="side-link active" href="/dashboard"><i class="bi bi-speedometer2"></i>Overview</a>
+          <a class="side-link" href="/assessment"><i class="bi bi-ui-checks-grid"></i>New Assessment</a>
+          <a class="side-link" href="/results"><i class="bi bi-bar-chart-line"></i>Latest Results</a>
+          <a class="side-link" href="/career-details"><i class="bi bi-compass"></i>Career Library</a>
+          <div class="side-label">Account</div>
+          <a class="side-link" href="#history"><i class="bi bi-clock-history"></i>Prediction History</a>
+          <a class="side-link" href="/"><i class="bi bi-house"></i>Home</a>
+          <button class="side-link" type="button" data-logout><i class="bi bi-box-arrow-right"></i>Logout</button>
+          <div class="side-cta">
+            <div class="fw-bold">Skills changed?</div>
+            <p>Retake the assessment to refresh your recommendations.</p>
+            <a href="/assessment" class="btn btn-light-cf btn-sm w-100">Analyze My Career</a>
+          </div>
+        </div></div>
+      </aside>
+    </div>
+
+    <!-- ================= Main ================= -->
+    <div class="col-lg-9 col-xl-10">
+
+      <!-- Welcome -->
+      <section class="welcome-card mb-4">
+        <div class="d-flex flex-column flex-md-row justify-content-between gap-3 position-relative" style="z-index:1">
+          <div>
+            <span class="pill violet mb-2"><span class="dot"></span><span id="welcomeStatus">Ready to start</span></span>
+            <h1 class="h2 mb-1" id="welcomeTitle">Welcome, Student!</h1>
+            <p class="text-muted-cf mb-0" id="welcomeSub">Complete your first assessment to unlock personalised career recommendations.</p>
+          </div>
+          <div class="d-flex align-items-center">
+            <a href="/assessment" class="btn btn-ai btn-lg"><i class="bi bi-stars me-2"></i>Analyze My Career</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Stat cards -->
+      <div class="row g-3 mb-4">
+        <div class="col-sm-6 col-xl-3">
+          <div class="cf-card stat-card hoverable">
+            <div class="d-flex justify-content-between mb-3"><span class="icon-tile sm"><i class="bi bi-ui-checks"></i></span></div>
+            <div class="label">Total skills evaluated</div>
+            <div class="value"><span id="statSkills">0</span> <small>/ 10</small></div>
+          </div>
+        </div>
+        <div class="col-sm-6 col-xl-3">
+          <div class="cf-card stat-card hoverable">
+            <div class="d-flex justify-content-between mb-3"><span class="icon-tile sm violet"><i class="bi bi-person-lines-fill"></i></span></div>
+            <div class="label">Profile completion</div>
+            <div class="d-flex align-items-center gap-3 mt-1">
+              <div class="value" id="statCompletionText">0%</div>
+              <div class="cf-progress thin flex-grow-1"><span id="statCompletionBar" data-value="0"></span></div>
+            </div>
+          </div>
+        </div>
+        <div class="col-sm-6 col-xl-3">
+          <div class="cf-card stat-card hoverable">
+            <div class="d-flex justify-content-between mb-3"><span class="icon-tile sm green"><i class="bi bi-clipboard-data"></i></span></div>
+            <div class="label">Assessments taken</div>
+            <div class="value" id="statCount">0</div>
+          </div>
+        </div>
+        <div class="col-sm-6 col-xl-3">
+          <div class="cf-card stat-card featured hoverable">
+            <div class="d-flex justify-content-between mb-3"><span class="icon-tile sm" style="background:rgba(255,255,255,.12);color:#c4b5fd"><i class="bi bi-stars"></i></span><span class="pill" style="background:rgba(255,255,255,.1);color:#c7d2fe;border-color:transparent" id="statTopRank">Top match</span></div>
+            <div class="label">Career recommendation</div>
+            <div class="value" id="statTop">No prediction yet</div>
+            <small class="text-white-50" id="statTopPct"></small>
+          </div>
+        </div>
+      </div>
+
+      <div class="row g-4 mb-4">
+        <!-- Latest recommendations -->
+        <div class="col-xl-8">
+          <section class="cf-card h-100">
+            <div class="cf-card-head">
+              <h2><i class="bi bi-trophy text-primary me-2"></i>Career Recommendations</h2>
+              <a href="/results" class="small fw-semibold" id="viewResultsLink">View full results<i class="bi bi-arrow-right ms-1"></i></a>
+            </div>
+            <div class="cf-card-pad" id="recList"></div>
+          </section>
+        </div>
+        <!-- Profile -->
+        <div class="col-xl-4">
+          <section class="cf-card h-100">
+            <div class="cf-card-head"><h2><i class="bi bi-person-badge text-primary me-2"></i>Student Profile</h2></div>
+            <div class="cf-card-pad">
+              <div class="d-flex align-items-center gap-3 mb-3">
+                <span class="avatar lg" id="profAvatar">S</span>
+                <div><div class="fw-bold fs-5" id="profName">Student</div><small class="text-muted-cf" id="profMeta">No assessment yet</small></div>
+              </div>
+              <div class="mini-row"><span class="text-muted-cf">CGPA</span><b id="profCgpa">–</b></div>
+              <div class="mini-row"><span class="text-muted-cf">Average skill</span><b id="profAvg">–</b></div>
+              <div class="mini-row"><span class="text-muted-cf">Last assessment</span><b id="profLast" class="text-end">–</b></div>
+              <div class="small fw-bold text-uppercase text-muted-cf mt-3 mb-2" style="letter-spacing:.06em;font-size:.68rem">Top skills</div>
+              <div id="profSkills"><span class="text-muted-cf small">Rated skills will appear here.</span></div>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <!-- History -->
+      <section class="cf-card" id="history">
+        <div class="cf-card-head">
+          <h2><i class="bi bi-clock-history text-primary me-2"></i>Recent Prediction History</h2>
+          <button class="btn btn-ghost btn-sm d-none" type="button" id="clearHistory"><i class="bi bi-trash3 me-1"></i>Clear</button>
+        </div>
+        <div id="historyBody"></div>
+      </section>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+{% endblock %}

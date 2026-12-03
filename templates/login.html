@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+{% set active_page = 'login' %}
+{% block title %}Login – Career Fit AI{% endblock %}
+
+{% block content %}
+<div class="container">
+  <div class="auth-wrap">
+    <div class="cf-card auth-card">
+      <div class="text-center mb-4">
+        <img src="{{ url_for('static', filename='images/logo.svg') }}" alt="" width="52" height="52" class="mb-3">
+        <h1 class="h3 mb-1">Welcome back</h1>
+        <p class="text-muted-cf mb-0">Sign in to open your student dashboard.</p>
+      </div>
+
+      <form id="loginForm" novalidate>
+        <div class="mb-3">
+          <label class="form-label" for="lEmail">Email</label>
+          <input type="email" class="form-control" id="lEmail" placeholder="you@college.edu" required autocomplete="email">
+          <div class="invalid-feedback">Enter a valid email address.</div>
+        </div>
+        <div class="mb-3">
+          <label class="form-label d-flex justify-content-between" for="lPass"><span>Password</span>
+            <button type="button" class="btn btn-link p-0 small text-decoration-none" id="togglePass" style="font-size:.8rem">Show</button></label>
+          <input type="password" class="form-control" id="lPass" placeholder="At least 6 characters" required minlength="6" autocomplete="current-password">
+          <div class="invalid-feedback">Password must be at least 6 characters.</div>
+        </div>
+        <button class="btn btn-ai w-100 btn-lg" type="submit">Sign in</button>
+      </form>
+
+      <div class="text-center my-3 text-muted-cf small">or</div>
+      <a href="/assessment" class="btn btn-ghost w-100" id="guestBtn">Continue as guest</a>
+
+      <p class="small text-muted-cf mt-4 mb-0 text-center"><i class="bi bi-info-circle me-1"></i>Demo sign-in: this form is not connected to a user database yet. It only personalises the dashboard in this browser.</p>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  (function () {
+    const CF = window.CareerFit;
+    const form = document.getElementById('loginForm');
+    const email = document.getElementById('lEmail');
+    const pass = document.getElementById('lPass');
+    document.getElementById('togglePass').addEventListener('click', function (e) {
+      const show = pass.type === 'password'; pass.type = show ? 'text' : 'password'; e.target.textContent = show ? 'Hide' : 'Show';
+    });
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      const okE = email.checkValidity() && email.value.trim() !== '';
+      const okP = pass.value.length >= 6;
+      email.classList.toggle('is-invalid', !okE); pass.classList.toggle('is-invalid', !okP);
+      if (!okE || !okP) return;
+      const raw = email.value.split('@')[0].replace(/[._-]+/g, ' ').trim();
+      const name = raw.replace(/\b\w/g, function (c) { return c.toUpperCase(); }) || 'Student';
+      CF.store.setUser({ name: name, email: email.value.trim() });
+      CF.toast('Signed in as ' + name, 'success');
+      setTimeout(function () { window.location.href = '/dashboard'; }, 600);
+    });
+    form.addEventListener('input', function (e) { e.target.classList.remove('is-invalid'); });
+    document.getElementById('guestBtn').addEventListener('click', function () { if (!CF.store.getUser()) CF.store.setUser({ name: 'Guest' }); });
+  })();
+</script>
+{% endblock %}

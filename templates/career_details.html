@@ -1,0 +1,101 @@
+{% extends 'base.html' %}
+{% set active_page = 'career' %}
+{% block title %}Career Details – Career Fit AI{% endblock %}
+
+{% block content %}
+<div class="container pb-5">
+
+  <!-- ===== Library view: shown when no ?career= is given ===== -->
+  <div id="libraryView" class="d-none">
+    <header class="page-head">
+      <nav aria-label="breadcrumb"><ol class="breadcrumb mb-1">
+        <li class="breadcrumb-item"><a href="/dashboard">Dashboard</a></li>
+        <li class="breadcrumb-item active" aria-current="page">Careers</li>
+      </ol></nav>
+      <h1>Career Library</h1>
+      <p>Explore the seven career paths covered by Career Fit AI — skills, competencies, opportunities and a learning roadmap for each.</p>
+    </header>
+    <div class="row g-3" id="libraryGrid"></div>
+  </div>
+
+  <!-- ===== Detail view ===== -->
+  <div id="detailView" class="d-none">
+    <header class="page-head pb-3">
+      <nav aria-label="breadcrumb"><ol class="breadcrumb mb-1">
+        <li class="breadcrumb-item"><a href="/dashboard">Dashboard</a></li>
+        <li class="breadcrumb-item"><a href="/career-details">Careers</a></li>
+        <li class="breadcrumb-item active" aria-current="page" id="crumbName">Career</li>
+      </ol></nav>
+    </header>
+
+    <!-- Overview -->
+    <section class="career-hero mb-4">
+      <div class="d-flex flex-column flex-md-row gap-4 align-items-md-center">
+        <span class="icon-tile violet"><i class="bi" id="cIcon"></i></span>
+        <div class="flex-grow-1">
+          <div class="d-flex flex-wrap gap-2 mb-2" id="cBadges"></div>
+          <h1 class="mb-1" id="cName"></h1>
+          <p class="lead text-muted-cf mb-0" id="cTagline"></p>
+        </div>
+        <a href="/assessment" class="btn btn-ai no-print"><i class="bi bi-arrow-repeat me-2"></i>Re-assess my skills</a>
+      </div>
+    </section>
+
+    <div class="row g-4">
+      <div class="col-lg-8">
+        <section class="cf-card mb-4">
+          <div class="cf-card-head"><h2><i class="bi bi-journal-text text-primary me-2"></i>Career Overview</h2></div>
+          <div class="cf-card-pad">
+            <p id="cDesc" class="mb-3"></p>
+            <p id="cOverview" class="text-muted-cf mb-0"></p>
+          </div>
+        </section>
+
+        <section class="cf-card mb-4">
+          <div class="cf-card-head"><h2><i class="bi bi-cpu text-primary me-2"></i>Required Technical Skills</h2><span class="pill gray" id="skillNote"></span></div>
+          <div class="cf-card-pad py-2" id="cSkills"></div>
+        </section>
+
+        <section class="cf-card mb-4">
+          <div class="cf-card-head"><h2><i class="bi bi-stars text-primary me-2"></i>Important Competencies</h2></div>
+          <div class="cf-card-pad">
+            <div id="cComp" class="mb-3"></div>
+            <div id="cCompYou"></div>
+          </div>
+        </section>
+
+        <section class="mb-4">
+          <h2 class="h5 mb-3"><i class="bi bi-signpost-split text-primary me-2"></i>Learning Roadmap</h2>
+          <div class="timeline" id="cRoadmap"></div>
+        </section>
+      </div>
+
+      <aside class="col-lg-4">
+        <section class="cf-card mb-4">
+          <div class="cf-card-head"><h2><i class="bi bi-briefcase text-primary me-2"></i>Career Opportunities</h2></div>
+          <div class="cf-card-pad">
+            <div class="small fw-bold text-uppercase text-muted-cf mb-2" style="letter-spacing:.06em;font-size:.68rem">Typical roles</div>
+            <div id="cRoles" class="mb-3"></div>
+            <div class="small fw-bold text-uppercase text-muted-cf mb-2" style="letter-spacing:.06em;font-size:.68rem">Industries hiring</div>
+            <div id="cIndustries"></div>
+          </div>
+        </section>
+
+        <section class="cf-card mb-4">
+          <div class="cf-card-head"><h2><i class="bi bi-check2-square text-primary me-2"></i>Recommended Next Steps</h2></div>
+          <div class="cf-card-pad py-2" id="cNext"></div>
+        </section>
+
+        <div class="d-grid gap-2 no-print">
+          <a href="/results" class="btn btn-ghost"><i class="bi bi-bar-chart me-2"></i>Back to my results</a>
+          <a href="/career-details" class="btn btn-ghost"><i class="bi bi-grid me-2"></i>Browse all careers</a>
+        </div>
+      </aside>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/career_details.js') }}"></script>
+{% endblock %}

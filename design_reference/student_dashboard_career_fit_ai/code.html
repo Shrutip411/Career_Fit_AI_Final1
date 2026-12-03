@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_standard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"surface-tint":"#545d7c","secondary":"#0051d5","outline-variant":"#c6c6ce","on-secondary-fixed-variant":"#003ea8","inverse-on-surface":"#eff0ff","surface-bright":"#faf8ff","on-tertiary-fixed-variant":"#5a00c6","tertiary-fixed":"#eaddff","outline":"#76767e","on-error":"#ffffff","surface-container-high":"#e3e7ff","surface":"#faf8ff","secondary-container":"#316bf3","on-secondary":"#ffffff","surface-container-lowest":"#ffffff","secondary-fixed-dim":"#b4c5ff","surface-container":"#ebedff","error-container":"#ffdad6","on-surface":"#131a33","primary-fixed":"#dbe1ff","surface-variant":"#dbe1ff","tertiary":"#180040","on-secondary-container":"#fefcff","primary-fixed-dim":"#bdc5e9","inverse-surface":"#282f49","primary-container":"#1c2541","on-primary-container":"#838cae","surface-dim":"#d2d9fa","on-primary-fixed":"#111a36","on-error-container":"#93000a","background":"#faf8ff","on-secondary-fixed":"#00174b","secondary-fixed":"#dbe1ff","on-surface-variant":"#45464d","on-tertiary-container":"#a171ff","on-tertiary":"#ffffff","tertiary-container":"#320074","surface-container-highest":"#dbe1ff","surface-container-low":"#f3f3ff","error":"#ba1a1a","on-primary":"#ffffff","on-tertiary-fixed":"#25005a","primary":"#06102b","on-background":"#131a33","tertiary-fixed-dim":"#d2bbff","on-primary-fixed-variant":"#3d4664","inverse-primary":"#bdc5e9"},borderRadius:{DEFAULT:"0.25rem",lg:"0.5rem",xl:"0.75rem",full:"9999px"},spacing:{"margin-mobile":"1rem","gutter-mobile":"1rem",gutter:"1.5rem","space-sm":"0.5rem","space-md":"1rem",margin:"2rem","space-xs":"0.25rem","space-lg":"1.5rem","space-xl":"2.5rem"},fontFamily:{"headline-lg-mobile":["Inter"],"body-lg":["Inter"],"headline-md":["Inter"],"body-md":["Inter"],"label-lg":["Inter"],"display-lg":["Inter"],"headline-lg":["Inter"],"label-md":["Inter"],"display-lg-mobile":["Inter"],"label-sm":["Inter"],"body-sm":["Inter"]},fontSize:{"headline-lg-mobile":["1.5rem",{lineHeight:"2rem",letterSpacing:"-0.015em",fontWeight:"600"}],"body-lg":["1.125rem",{lineHeight:"1.75rem",letterSpacing:"0em",fontWeight:"400"}],"headline-md":["1.25rem",{lineHeight:"1.75rem",letterSpacing:"-0.01em",fontWeight:"600"}],"body-md":["0.9375rem",{lineHeight:"1.5rem",letterSpacing:"0em",fontWeight:"400"}],"label-lg":["0.875rem",{lineHeight:"1.25rem",letterSpacing:"0.01em",fontWeight:"600"}],"display-lg":["3rem",{lineHeight:"3.5rem",letterSpacing:"-0.03em",fontWeight:"700"}],"headline-lg":["2rem",{lineHeight:"2.5rem",letterSpacing:"-0.02em",fontWeight:"600"}],"label-md":["0.75rem",{lineHeight:"1rem",letterSpacing:"0.03em",fontWeight:"600"}],"display-lg-mobile":["2.25rem",{lineHeight:"2.75rem",letterSpacing:"-0.025em",fontWeight:"700"}],"label-sm":["0.6875rem",{lineHeight:"0.875rem",letterSpacing:"0.05em",fontWeight:"600"}],"body-sm":["0.8125rem",{lineHeight:"1.25rem",letterSpacing:"0.005em",fontWeight:"400"}]}}}};</script></head><body class="bg-surface font-body-md text-body-md text-on-surface antialiased"><header class="fixed top-0 left-0 w-full z-50 bg-surface/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-20 max-w-7xl mx-auto px-margin flex items-center justify-between gap-space-md"><div class="flex items-center gap-space-lg"><div class="flex items-center gap-space-sm"><img alt="Career Fit AI Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrDEAqCDYoOANWY9gRGIcZ709oJ-F9tha538XlQ5eeyweaGYwYoRZOY6g2ilVF7JY0eWyMjBJ5SmLh6NSX37e9tLhPu3m4VsDtCb2s77B0mmAjDFB0EXDf-LGq_fYN8mcdncLLJ6yV4XnGnvrZS2paIwwHXchIaEXlMGznNu3cXADjKEv5StOVJSMW3GJxF96BbpeXpBcdEObMyiYSjY8w1XchjjVMnXL-rtQ-m4qcY4"/><span class="font-headline-md text-headline-md text-primary tracking-tight">Career Fit AI</span></div><nav class="hidden lg:flex items-center gap-space-md" data-active-classes="text-secondary font-label-lg font-semibold"><a class="font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface transition-colors py-space-xs px-space-sm" data-path="home" href="#">Home</a><a class="font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface transition-colors py-space-xs px-space-sm" data-path="assessment" href="#">Assessment</a><a aria-current="page" class="transition-colors py-space-xs px-space-sm text-secondary font-label-lg font-semibold" data-path="dashboard" href="#">Dashboard</a><a class="font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface transition-colors py-space-xs px-space-sm" data-path="top-recommendations" href="#">Top Recommendations</a><a class="font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface transition-colors py-space-xs px-space-sm" data-path="how-it-works" href="#">How It Works</a></nav></div><div class="flex items-center gap-space-sm xl:gap-space-md"><div class="hidden xl:flex items-center gap-space-xs bg-surface-container-high px-space-sm py-1 rounded-full shadow-[0_0_0_1px_rgba(124,58,237,0.2),0_8px_20px_rgba(124,58,237,0.12)]"><span class="w-2 h-2 rounded-full bg-secondary animate-pulse"></span><span class="font-label-sm text-label-sm text-on-surface font-semibold">AI Model Status: Random Forest Active</span></div><button aria-label="Notifications" class="p-space-xs rounded-full text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors flex items-center justify-center" type="button"><span class="material-symbols-outlined text-[22px]">notifications</span></button><a class="hidden sm:inline-flex items-center justify-center bg-secondary hover:bg-secondary-container text-on-secondary font-label-lg text-label-lg px-space-md py-space-sm rounded-full transition-all shadow-[0_1px_3px_rgba(11,19,43,0.04)]" data-path="assessment" href="#">Start Assessment</a><div class="flex items-center"><img alt="Profile" class="w-8 h-8 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBnRAmqyN46oQVpcjZguh3w8Pdds1WtupdltBeIekwsNC7nbmeiur1Gwac9D5iAbGWL9BSBGNqF3uWEEe6FFKZJMQSPTLVqH05A4NmSzJNKSULUo4Lw13KgKML3HfJyzNnsVXBp4PB8FqBiqyfUMOUIFCfTi_nsHLHb3s6XWwhqgYSBtz4nJuaKbhhx6rvf3xA8u6Iqv8w8Oxfsx6bAkWy7mAVSno8xj0JrxQpIxbBZ"/></div></div></div></header><main class="w-full pt-20 bg-surface min-h-screen"><div class="flex flex-col w-full">
+<div class="max-w-7xl mx-auto w-full px-margin py-space-lg flex flex-col gap-space-lg">
+<!-- Student Header Banner with Glass Depth -->
+<div class="relative overflow-hidden rounded-xl bg-surface-container-lowest p-space-lg md:p-space-xl shadow-md">
+<!-- Ambient Decorative Radial Glows -->
+<div class="absolute -right-20 -top-24 w-96 h-96 rounded-full bg-secondary/10 blur-3xl pointer-events-none"></div>
+<div class="absolute right-1/3 -bottom-20 w-80 h-80 rounded-full bg-tertiary-container/10 blur-3xl pointer-events-none"></div>
+<div class="relative z-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-space-lg">
+<div class="flex flex-col gap-space-xs max-w-2xl">
+<div class="flex flex-wrap items-center gap-space-xs">
+<span class="inline-flex items-center gap-1.5 px-space-sm py-1 rounded-full bg-surface-container font-label-sm text-label-sm text-secondary">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary animate-pulse"></span>
+              Active Profile
+            </span>
+<span class="inline-flex items-center gap-1 px-space-sm py-1 rounded-full bg-surface-container-high font-label-sm text-label-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-[14px]">schedule</span>
+              Assessment Completed 2 days ago
+            </span>
+<span class="inline-flex items-center gap-1 px-space-sm py-1 rounded-full bg-secondary-fixed font-label-sm text-label-sm text-on-secondary-fixed">
+<span class="material-symbols-outlined text-[14px]">verified</span>
+              O*NET Calibrated
+            </span>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-primary tracking-tight mt-1">
+            Welcome back, Alex Morgan! 🎓
+          </h1>
+<p class="font-body-md text-body-md text-on-surface-variant">
+            Computer Science & Engineering • Class of 2025 • Stanford University
+          </p>
+</div>
+<div class="flex flex-wrap items-center gap-space-sm">
+<button class="inline-flex items-center justify-center gap-space-xs px-space-md py-space-sm rounded-full bg-surface-container hover:bg-surface-container-high text-on-surface font-label-lg text-label-lg shadow-sm transition-all transform hover:-translate-y-0.5" type="button">
+<span class="material-symbols-outlined text-[18px] text-secondary">refresh</span>
+<span>Retake Assessment</span>
+</button>
+<button class="inline-flex items-center justify-center gap-space-xs px-space-md py-space-sm rounded-full bg-secondary hover:bg-secondary-container text-on-secondary font-label-lg text-label-lg shadow-md transition-all transform hover:-translate-y-0.5" type="button">
+<span class="material-symbols-outlined text-[18px]">download</span>
+<span>Download Career Report PDF</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Top Key Metric KPI Cards (4 Bento Grid Tiles) -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-space-md">
+<!-- Card 1: CGPA -->
+<div class="group relative overflow-hidden rounded-xl bg-surface-container-lowest p-space-md flex flex-col justify-between shadow-sm hover:shadow-md transition-all">
+<div class="flex items-start justify-between">
+<div class="p-2.5 rounded-lg bg-surface-container text-secondary flex items-center justify-center">
+<span class="material-symbols-outlined text-[24px]">school</span>
+</div>
+<span class="font-label-sm text-label-sm px-space-xs py-0.5 rounded-full bg-surface-container-high text-secondary">
+            Top 12%
+          </span>
+</div>
+<div class="mt-space-md">
+<div class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Cumulative CGPA</div>
+<div class="flex items-baseline gap-space-xs mt-1">
+<span class="font-headline-lg text-headline-lg text-primary font-bold">8.85</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">/ 10.0</span>
+</div>
+<!-- Sparkline Mini SVG -->
+<div class="mt-space-sm pt-space-xs flex items-center justify-between">
+<svg class="w-24 h-6 text-secondary" fill="none" stroke="currentColor" viewbox="0 0 100 24">
+<path d="M0 18 L25 14 L50 16 L75 8 L100 4" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></path>
+</svg>
+<span class="font-label-sm text-label-sm text-on-surface-variant">+0.32 vs Sem 6</span>
+</div>
+</div>
+</div>
+<!-- Card 2: Verified Skills -->
+<div class="group relative overflow-hidden rounded-xl bg-surface-container-lowest p-space-md flex flex-col justify-between shadow-sm hover:shadow-md transition-all">
+<div class="flex items-start justify-between">
+<div class="p-2.5 rounded-lg bg-surface-container text-secondary flex items-center justify-center">
+<span class="material-symbols-outlined text-[24px]">psychology</span>
+</div>
+<span class="font-label-sm text-label-sm px-space-xs py-0.5 rounded-full bg-surface-container-high text-on-surface">
+            +3 New
+          </span>
+</div>
+<div class="mt-space-md">
+<div class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Skills Profiled</div>
+<div class="flex items-baseline gap-space-xs mt-1">
+<span class="font-headline-lg text-headline-lg text-primary font-bold">14</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Verified</span>
+</div>
+<div class="mt-space-sm flex items-center gap-space-xs font-label-sm text-label-sm text-on-surface-variant">
+<span class="inline-flex items-center gap-1 font-semibold text-secondary">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span> 8 Tech
+            </span>
+<span>•</span>
+<span class="inline-flex items-center gap-1 font-semibold text-on-surface">
+<span class="w-1.5 h-1.5 rounded-full bg-on-surface-variant"></span> 6 Soft
+            </span>
+</div>
+</div>
+</div>
+<!-- Card 3: Assessment Status -->
+<div class="group relative overflow-hidden rounded-xl bg-surface-container-lowest p-space-md flex flex-col justify-between shadow-sm hover:shadow-md transition-all">
+<div class="flex items-start justify-between">
+<div class="p-2.5 rounded-lg bg-surface-container-high text-secondary flex items-center justify-center">
+<span class="material-symbols-outlined text-[24px]">verified_user</span>
+</div>
+<span class="font-label-sm text-label-sm px-space-xs py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed">
+            Model v2.4
+          </span>
+</div>
+<div class="mt-space-md">
+<div class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Assessment Status</div>
+<div class="flex items-baseline gap-space-xs mt-1">
+<span class="font-headline-lg text-headline-lg text-primary font-bold">96.2%</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Confidence</span>
+</div>
+<div class="mt-space-sm w-full bg-surface-container rounded-full h-1.5 overflow-hidden">
+<div class="bg-secondary h-1.5 rounded-full transition-all duration-700" style="width: 96.2%"></div>
+</div>
+</div>
+</div>
+<!-- Card 4: Primary Match -->
+<div class="group relative overflow-hidden rounded-xl bg-primary text-on-primary p-space-md flex flex-col justify-between shadow-md hover:shadow-lg transition-all">
+<div class="flex items-start justify-between">
+<div class="p-2.5 rounded-lg bg-primary-container text-primary-fixed flex items-center justify-center">
+<span class="material-symbols-outlined text-[24px]">auto_awesome</span>
+</div>
+<span class="font-label-sm text-label-sm px-space-xs py-0.5 rounded-full bg-secondary text-on-secondary font-semibold">
+            Rank #1 Fit
+          </span>
+</div>
+<div class="mt-space-md">
+<div class="font-label-sm text-label-sm text-primary-fixed-dim uppercase tracking-wider">Primary Target Match</div>
+<div class="font-headline-md text-headline-md text-white mt-1 leading-snug truncate">
+            AI / ML Engineer
+          </div>
+<div class="mt-space-xs flex items-center gap-space-xs">
+<div class="text-secondary-fixed font-bold font-label-lg text-label-lg">96% High Fit</div>
+<span class="text-primary-fixed-dim text-label-sm">• Softmax Optimal</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Main Content Layout (2-Column Grid) -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg items-start">
+<!-- LEFT COLUMN (Wider: 8 Cols) -->
+<div class="lg:col-span-8 flex flex-col gap-space-lg">
+<!-- Section 1: Top Recommended Career Paths Preview -->
+<div class="rounded-xl bg-surface-container-lowest p-space-lg shadow-sm flex flex-col gap-space-md">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-xs pb-space-xs">
+<div>
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-secondary text-[22px]">military_tech</span>
+<h2 class="font-headline-md text-headline-md text-primary">Top Recommended Career Paths</h2>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">
+                Calculated against 42,000+ national entry-level engineering cohorts.
+              </p>
+</div>
+<a class="inline-flex items-center gap-1 font-label-lg text-label-lg text-secondary hover:text-secondary-container transition-colors" href="#">
+<span>View Full Matrix</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</a>
+</div>
+<!-- Career Item 1 (Rank 1 - Featured) -->
+<div class="relative overflow-hidden rounded-xl bg-surface-container-low p-space-md flex flex-col sm:flex-row items-start sm:items-center justify-between gap-space-md shadow-sm transition-all hover:shadow-md">
+<div class="flex items-start gap-space-md">
+<div class="w-12 h-12 rounded-xl bg-secondary text-on-secondary flex items-center justify-center font-headline-md font-bold shrink-0">
+                1
+              </div>
+<div class="flex flex-col">
+<div class="flex flex-wrap items-center gap-space-xs">
+<span class="font-headline-md text-headline-md text-primary">Machine Learning Engineer</span>
+<span class="px-space-xs py-0.5 rounded-full bg-surface-container-high text-secondary font-label-sm text-label-sm font-semibold">
+                    96% Match
+                  </span>
+</div>
+<div class="flex flex-wrap items-center gap-x-space-md gap-y-1 font-body-sm text-body-sm text-on-surface-variant mt-1">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[16px] text-secondary">payments</span> $124k – $165k Base</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[16px] text-secondary">trending_up</span> +22% YoY Demand</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[16px] text-secondary">location_on</span> Hybrid / San Francisco</span>
+</div>
+</div>
+</div>
+<div class="w-full sm:w-auto flex flex-col sm:items-end gap-space-xs shrink-0">
+<div class="w-full sm:w-36 flex flex-col">
+<div class="flex justify-between font-label-sm text-label-sm text-on-surface-variant mb-1">
+<span>Model Fit</span>
+<span class="font-bold text-primary">96%</span>
+</div>
+<div class="w-full bg-surface-container rounded-full h-2">
+<div class="bg-secondary h-2 rounded-full" style="width: 96%"></div>
+</div>
+</div>
+<button class="mt-space-xs w-full sm:w-auto inline-flex items-center justify-center gap-1 px-space-md py-1.5 rounded-full bg-surface-container-highest hover:bg-secondary hover:text-on-secondary text-primary font-label-sm text-label-sm font-semibold transition-all" type="button">
+<span>View Deep Dive</span>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+</button>
+</div>
+</div>
+<!-- Career Item 2 (Rank 2) -->
+<div class="relative overflow-hidden rounded-xl bg-surface-container-low p-space-md flex flex-col sm:flex-row items-start sm:items-center justify-between gap-space-md shadow-sm transition-all hover:shadow-md">
+<div class="flex items-start gap-space-md">
+<div class="w-12 h-12 rounded-xl bg-surface-container-high text-primary flex items-center justify-center font-headline-md font-bold shrink-0">
+                2
+              </div>
+<div class="flex flex-col">
+<div class="flex flex-wrap items-center gap-space-xs">
+<span class="font-headline-md text-headline-md text-primary">Full Stack Cloud Developer</span>
+<span class="px-space-xs py-0.5 rounded-full bg-surface-container text-on-surface font-label-sm text-label-sm font-semibold">
+                    89% Match
+                  </span>
+</div>
+<div class="flex flex-wrap items-center gap-x-space-md gap-y-1 font-body-sm text-body-sm text-on-surface-variant mt-1">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[16px] text-on-surface-variant">payments</span> $110k – $142k Base</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[16px] text-on-surface-variant">trending_up</span> +18% YoY Demand</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[16px] text-on-surface-variant">location_on</span> Remote / Nationwide</span>
+</div>
+</div>
+</div>
+<div class="w-full sm:w-auto flex flex-col sm:items-end gap-space-xs shrink-0">
+<div class="w-full sm:w-36 flex flex-col">
+<div class="flex justify-between font-label-sm text-label-sm text-on-surface-variant mb-1">
+<span>Model Fit</span>
+<span class="font-bold text-primary">89%</span>
+</div>
+<div class="w-full bg-surface-container rounded-full h-2">
+<div class="bg-secondary-container h-2 rounded-full" style="width: 89%"></div>
+</div>
+</div>
+<button class="mt-space-xs w-full sm:w-auto inline-flex items-center justify-center gap-1 px-space-md py-1.5 rounded-full bg-surface-container-highest hover:bg-secondary hover:text-on-secondary text-primary font-label-sm text-label-sm font-semibold transition-all" type="button">
+<span>View Deep Dive</span>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+</button>
+</div>
+</div>
+<!-- Career Item 3 (Rank 3) -->
+<div class="relative overflow-hidden rounded-xl bg-surface-container-low p-space-md flex flex-col sm:flex-row items-start sm:items-center justify-between gap-space-md shadow-sm transition-all hover:shadow-md">
+<div class="flex items-start gap-space-md">
+<div class="w-12 h-12 rounded-xl bg-surface-container-high text-primary flex items-center justify-center font-headline-md font-bold shrink-0">
+                3
+              </div>
+<div class="flex flex-col">
+<div class="flex flex-wrap items-center gap-space-xs">
+<span class="font-headline-md text-headline-md text-primary">Data Scientist (NLP & LLMs)</span>
+<span class="px-space-xs py-0.5 rounded-full bg-surface-container text-on-surface font-label-sm text-label-sm font-semibold">
+                    84% Match
+                  </span>
+</div>
+<div class="flex flex-wrap items-center gap-x-space-md gap-y-1 font-body-sm text-body-sm text-on-surface-variant mt-1">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[16px] text-on-surface-variant">payments</span> $115k – $150k Base</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[16px] text-on-surface-variant">trending_up</span> +24% YoY Demand</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[16px] text-on-surface-variant">location_on</span> Seattle / New York</span>
+</div>
+</div>
+</div>
+<div class="w-full sm:w-auto flex flex-col sm:items-end gap-space-xs shrink-0">
+<div class="w-full sm:w-36 flex flex-col">
+<div class="flex justify-between font-label-sm text-label-sm text-on-surface-variant mb-1">
+<span>Model Fit</span>
+<span class="font-bold text-primary">84%</span>
+</div>
+<div class="w-full bg-surface-container rounded-full h-2">
+<div class="bg-secondary-container h-2 rounded-full" style="width: 84%"></div>
+</div>
+</div>
+<button class="mt-space-xs w-full sm:w-auto inline-flex items-center justify-center gap-1 px-space-md py-1.5 rounded-full bg-surface-container-highest hover:bg-secondary hover:text-on-secondary text-primary font-label-sm text-label-sm font-semibold transition-all" type="button">
+<span>View Deep Dive</span>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Section 2: Skill Proficiency & Radar Breakdown -->
+<div class="rounded-xl bg-surface-container-lowest p-space-lg shadow-sm flex flex-col gap-space-md">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-xs">
+<div>
+<h2 class="font-headline-md text-headline-md text-primary">Skill Proficiency & Industry Benchmark</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">
+                Your verified skill levels compared against the benchmark profile for Junior ML Engineers.
+              </p>
+</div>
+<div class="flex items-center gap-space-md font-label-sm text-label-sm">
+<div class="flex items-center gap-1.5">
+<span class="w-3 h-3 rounded-full bg-secondary"></span>
+<span class="text-on-surface">Alex's Score</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="w-3 h-3 rounded-full bg-outline-variant"></span>
+<span class="text-on-surface-variant">Market Target</span>
+</div>
+</div>
+</div>
+<!-- Skill Comparison Rows & Visual Chart -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-space-lg items-center pt-space-xs">
+<!-- SVG Radar Diagram Simulation -->
+<div class="md:col-span-5 flex flex-col items-center justify-center p-space-md bg-surface-container-low rounded-xl">
+<svg class="w-48 h-48 overflow-visible" viewbox="0 0 200 200">
+<!-- Outer Polygon Guide -->
+<polygon class="text-outline-variant" fill="none" points="100,20 176,62 176,138 100,180 24,138 24,62" stroke="currentColor" stroke-dasharray="3,3" stroke-width="1"></polygon>
+<polygon class="text-outline-variant" fill="none" points="100,50 145,75 145,125 100,150 55,125 55,75" stroke="currentColor" stroke-width="1"></polygon>
+<!-- Web Lines -->
+<line class="text-outline-variant" stroke="currentColor" stroke-width="1" x1="100" x2="100" y1="100" y2="20"></line>
+<line class="text-outline-variant" stroke="currentColor" stroke-width="1" x1="100" x2="176" y1="100" y2="62"></line>
+<line class="text-outline-variant" stroke="currentColor" stroke-width="1" x1="100" x2="176" y1="100" y2="138"></line>
+<line class="text-outline-variant" stroke="currentColor" stroke-width="1" x1="100" x2="100" y1="100" y2="180"></line>
+<line class="text-outline-variant" stroke="currentColor" stroke-width="1" x1="100" x2="24" y1="100" y2="138"></line>
+<line class="text-outline-variant" stroke="currentColor" stroke-width="1" x1="100" x2="24" y1="100" y2="62"></line>
+<!-- Market Target Fill -->
+<polygon fill="rgba(198, 198, 206, 0.35)" points="100,35 160,70 155,130 100,165 40,130 45,70"></polygon>
+<!-- Student Shape Fill -->
+<polygon fill="rgba(0, 81, 213, 0.25)" points="100,25 170,66 140,122 100,155 35,132 30,65" stroke="#0051d5" stroke-width="2.5"></polygon>
+<!-- Vertex Points -->
+<circle class="fill-secondary" cx="100" cy="25" r="3.5"></circle>
+<circle class="fill-secondary" cx="170" cy="66" r="3.5"></circle>
+<circle class="fill-secondary" cx="140" cy="122" r="3.5"></circle>
+<circle class="fill-secondary" cx="100" cy="155" r="3.5"></circle>
+<circle class="fill-secondary" cx="35" cy="132" r="3.5"></circle>
+<circle class="fill-secondary" cx="30" cy="65" r="3.5"></circle>
+</svg>
+<div class="mt-space-sm text-center">
+<span class="font-label-sm text-label-sm text-secondary font-semibold">Competency Coverage: 92% Overlap</span>
+</div>
+</div>
+<!-- Detailed Breakdown Bars -->
+<div class="md:col-span-7 flex flex-col gap-space-sm">
+<!-- Metric 1: Python & PyTorch -->
+<div class="flex flex-col gap-1">
+<div class="flex justify-between font-label-sm text-label-sm">
+<span class="text-primary font-semibold">Python, PyTorch & TensorFlow</span>
+<span class="text-secondary font-bold">95% (Target: 85%)</span>
+</div>
+<div class="relative w-full bg-surface-container rounded-full h-2">
+<div class="absolute left-0 top-0 bg-secondary h-2 rounded-full" style="width: 95%"></div>
+<div class="absolute top-[-3px] w-1 h-3.5 bg-on-surface rounded-full" style="left: 85%" title="Target 85%"></div>
+</div>
+</div>
+<!-- Metric 2: Algorithms & Data Structures -->
+<div class="flex flex-col gap-1">
+<div class="flex justify-between font-label-sm text-label-sm">
+<span class="text-primary font-semibold">Algorithms & Mathematical Optimization</span>
+<span class="text-secondary font-bold">90% (Target: 80%)</span>
+</div>
+<div class="relative w-full bg-surface-container rounded-full h-2">
+<div class="absolute left-0 top-0 bg-secondary h-2 rounded-full" style="width: 90%"></div>
+<div class="absolute top-[-3px] w-1 h-3.5 bg-on-surface rounded-full" style="left: 80%"></div>
+</div>
+</div>
+<!-- Metric 3: Distributed Systems -->
+<div class="flex flex-col gap-1">
+<div class="flex justify-between font-label-sm text-label-sm">
+<span class="text-primary font-semibold">Distributed Model Training & Cloud (AWS/GCP)</span>
+<span class="text-on-surface-variant font-bold">68% (Target: 75%)</span>
+</div>
+<div class="relative w-full bg-surface-container rounded-full h-2">
+<div class="absolute left-0 top-0 bg-secondary-container h-2 rounded-full" style="width: 68%"></div>
+<div class="absolute top-[-3px] w-1 h-3.5 bg-on-surface rounded-full" style="left: 75%"></div>
+</div>
+</div>
+<!-- Metric 4: System Architecture -->
+<div class="flex flex-col gap-1">
+<div class="flex justify-between font-label-sm text-label-sm">
+<span class="text-primary font-semibold">Production MLOps (Docker, CI/CD, KubeFlow)</span>
+<span class="text-on-surface-variant font-bold">62% (Target: 70%)</span>
+</div>
+<div class="relative w-full bg-surface-container rounded-full h-2">
+<div class="absolute left-0 top-0 bg-secondary-container h-2 rounded-full" style="width: 62%"></div>
+<div class="absolute top-[-3px] w-1 h-3.5 bg-on-surface rounded-full" style="left: 70%"></div>
+</div>
+</div>
+<!-- Metric 5: Collaboration -->
+<div class="flex flex-col gap-1">
+<div class="flex justify-between font-label-sm text-label-sm">
+<span class="text-primary font-semibold">Technical Communication & System Design Docs</span>
+<span class="text-secondary font-bold">88% (Target: 70%)</span>
+</div>
+<div class="relative w-full bg-surface-container rounded-full h-2">
+<div class="absolute left-0 top-0 bg-secondary h-2 rounded-full" style="width: 88%"></div>
+<div class="absolute top-[-3px] w-1 h-3.5 bg-on-surface rounded-full" style="left: 70%"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Section 3: Recommended Learning Roadmap -->
+<div class="rounded-xl bg-surface-container-lowest p-space-lg shadow-sm flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<div>
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-secondary text-[22px]">route</span>
+<h2 class="font-headline-md text-headline-md text-primary">Targeted Skill-Gap Roadmap</h2>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">
+                Top 3 high-impact milestones recommended by Career Fit AI to elevate your fit score to 99%.
+              </p>
+</div>
+<span class="hidden sm:inline-flex px-space-sm py-1 rounded-full bg-surface-container font-label-sm text-label-sm text-on-surface-variant">
+              Estimated effort: ~6 Weeks
+            </span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-md">
+<!-- Milestone 1 -->
+<div class="rounded-lg bg-surface-container-low p-space-md flex flex-col justify-between shadow-sm hover:shadow-md transition-all">
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-secondary font-bold uppercase tracking-wider">Milestone 01</span>
+<span class="material-symbols-outlined text-secondary text-[18px]">developer_board</span>
+</div>
+<h3 class="font-headline-md text-[1.1rem] leading-snug text-primary font-semibold mt-1">
+                  Complete Docker & Kubernetes Basics
+                </h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">
+                  Containerize PyTorch inference pipelines with multi-stage builds and local minikube pods.
+                </p>
+</div>
+<div class="mt-space-md pt-space-xs flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-secondary font-semibold">+4% Match Impact</span>
+<a class="font-label-sm text-label-sm text-primary hover:text-secondary flex items-center gap-0.5 font-semibold" href="#">
+                  Course Link <span class="material-symbols-outlined text-[14px]">open_in_new</span>
+</a>
+</div>
+</div>
+<!-- Milestone 2 -->
+<div class="rounded-lg bg-surface-container-low p-space-md flex flex-col justify-between shadow-sm hover:shadow-md transition-all">
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-secondary font-bold uppercase tracking-wider">Milestone 02</span>
+<span class="material-symbols-outlined text-secondary text-[18px]">architecture</span>
+</div>
+<h3 class="font-headline-md text-[1.1rem] leading-snug text-primary font-semibold mt-1">
+                  Advanced System Design Project
+                </h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">
+                  Build and benchmark a vector search similarity engine with Redis cache and Milvus vector DB.
+                </p>
+</div>
+<div class="mt-space-md pt-space-xs flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-secondary font-semibold">+3% Match Impact</span>
+<a class="font-label-sm text-label-sm text-primary hover:text-secondary flex items-center gap-0.5 font-semibold" href="#">
+                  GitHub Specs <span class="material-symbols-outlined text-[14px]">open_in_new</span>
+</a>
+</div>
+</div>
+<!-- Milestone 3 -->
+<div class="rounded-lg bg-surface-container-low p-space-md flex flex-col justify-between shadow-sm hover:shadow-md transition-all">
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-secondary font-bold uppercase tracking-wider">Milestone 03</span>
+<span class="material-symbols-outlined text-secondary text-[18px]">bolt</span>
+</div>
+<h3 class="font-headline-md text-[1.1rem] leading-snug text-primary font-semibold mt-1">
+                  Deploy vLLM / TensorRT Inference
+                </h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">
+                  Deploy an open-weights LLM using FP8 quantization with sub-20ms token latency metrics.
+                </p>
+</div>
+<div class="mt-space-md pt-space-xs flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-secondary font-semibold">+2% Match Impact</span>
+<a class="font-label-sm text-label-sm text-primary hover:text-secondary flex items-center gap-0.5 font-semibold" href="#">
+                  Guided Lab <span class="material-symbols-outlined text-[14px]">open_in_new</span>
+</a>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- RIGHT COLUMN (Analytical Sidebars & Widgets: 4 Cols) -->
+<div class="lg:col-span-4 flex flex-col gap-space-lg">
+<!-- ML Model Feature Importance Card -->
+<div class="rounded-xl bg-surface-container-lowest p-space-lg shadow-sm flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-secondary text-[22px]">insights</span>
+<h3 class="font-headline-md text-headline-md text-primary">ML Model Insights</h3>
+</div>
+<span class="font-label-sm text-label-sm px-space-xs py-0.5 rounded-full bg-surface-container text-on-surface-variant">
+              v2.4
+            </span>
+</div>
+<div class="flex flex-col gap-space-xs">
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+              Gini impurity attribution for your <span class="font-semibold text-on-surface">Machine Learning Engineer</span> match outcome:
+            </p>
+</div>
+<!-- Feature Importance Bars -->
+<div class="flex flex-col gap-space-sm pt-space-xs">
+<div class="flex flex-col gap-1">
+<div class="flex justify-between font-label-sm text-label-sm">
+<span class="text-on-surface font-semibold">Technical Skill Weights</span>
+<span class="font-bold text-secondary">42%</span>
+</div>
+<div class="w-full bg-surface-container rounded-full h-2">
+<div class="bg-secondary h-2 rounded-full" style="width: 42%"></div>
+</div>
+</div>
+<div class="flex flex-col gap-1">
+<div class="flex justify-between font-label-sm text-label-sm">
+<span class="text-on-surface font-semibold">Academic CGPA & Coursework</span>
+<span class="font-bold text-primary">28%</span>
+</div>
+<div class="w-full bg-surface-container rounded-full h-2">
+<div class="bg-primary h-2 rounded-full" style="width: 28%"></div>
+</div>
+</div>
+<div class="flex flex-col gap-1">
+<div class="flex justify-between font-label-sm text-label-sm">
+<span class="text-on-surface font-semibold">Algorithmic Problem Solving</span>
+<span class="font-bold text-surface-tint">18%</span>
+</div>
+<div class="w-full bg-surface-container rounded-full h-2">
+<div class="bg-surface-tint h-2 rounded-full" style="width: 18%"></div>
+</div>
+</div>
+<div class="flex flex-col gap-1">
+<div class="flex justify-between font-label-sm text-label-sm">
+<span class="text-on-surface font-semibold">Self-Reported Domain Interest</span>
+<span class="font-bold text-on-surface-variant">12%</span>
+</div>
+<div class="w-full bg-surface-container rounded-full h-2">
+<div class="bg-outline-variant h-2 rounded-full" style="width: 12%"></div>
+</div>
+</div>
+</div>
+<div class="p-space-sm rounded-lg bg-surface-container-high/60 font-body-sm text-body-sm text-on-surface flex items-start gap-space-xs">
+<span class="material-symbols-outlined text-secondary text-[18px] shrink-0 mt-0.5">lightbulb</span>
+<span>Your high grades in CS229 (Machine Learning) and CS224N (NLP) strongly weighted your target fit.</span>
+</div>
+</div>
+<!-- Recent Activity Timeline Card -->
+<div class="rounded-xl bg-surface-container-lowest p-space-lg shadow-sm flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<h3 class="font-headline-md text-headline-md text-primary">Recent Activity</h3>
+<span class="font-label-sm text-label-sm text-secondary hover:underline cursor-pointer">History</span>
+</div>
+<div class="relative pl-6 flex flex-col gap-space-md before:absolute before:left-2 before:top-2 before:bottom-2 before:w-0.5 before:bg-surface-container">
+<!-- Activity Item 1 -->
+<div class="relative flex flex-col">
+<div class="absolute -left-6 top-1 w-3.5 h-3.5 rounded-full bg-secondary ring-4 ring-surface-container-lowest"></div>
+<div class="font-label-md text-label-md text-primary font-semibold">Assessment Completed</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">
+                Answered 38 analytical & behavioral questions with 96.2% confidence.
+              </div>
+<span class="font-label-sm text-label-sm text-on-surface-variant mt-1">2 days ago • 14:20 PM</span>
+</div>
+<!-- Activity Item 2 -->
+<div class="relative flex flex-col">
+<div class="absolute -left-6 top-1 w-3.5 h-3.5 rounded-full bg-primary ring-4 ring-surface-container-lowest"></div>
+<div class="font-label-md text-label-md text-primary font-semibold">Skill Gap Analysis Generated</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">
+                Identified 3 high-priority technical gaps in Distributed MLOps.
+              </div>
+<span class="font-label-sm text-label-sm text-on-surface-variant mt-1">2 days ago • 14:24 PM</span>
+</div>
+<!-- Activity Item 3 -->
+<div class="relative flex flex-col">
+<div class="absolute -left-6 top-1 w-3.5 h-3.5 rounded-full bg-outline ring-4 ring-surface-container-lowest"></div>
+<div class="font-label-md text-label-md text-primary font-semibold">Resume Synced with LinkedIn</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">
+                Imported verified project repositories and course certs.
+              </div>
+<span class="font-label-sm text-label-sm text-on-surface-variant mt-1">4 days ago • 09:12 AM</span>
+</div>
+</div>
+</div>
+<!-- Quick Action & Mentorship Widget -->
+<div class="rounded-xl bg-surface-container-high/70 p-space-lg shadow-sm flex flex-col gap-space-md">
+<div class="flex items-center gap-space-sm">
+<img class="w-12 h-12 rounded-full object-cover shadow-sm shrink-0" data-alt="A portrait of an experienced friendly male technology mentor with glasses, modern professional office lighting, soft blue background tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDHpGZvm5pHeEwoUzGwV7qUbVJc2UL0sdZTHaYJXHmBHShsvedC-_Vsg5Cm4L2EbWU67GMatGKGgWhO43z-kONaH3mAp-2Eq5MalS9LcbgMSAkfq6vYkpwzwnb4KApnoEyAvja5k5t6RY9My3cPCuAgnvL0WN_-9OtZXDMSA5bH9fRNv_oBv1TPqGYE0Jxc1oml9Wk1dL3ACGkTBq2PLjuBMRXHqFQnaKsuB2_W98WT"/>
+<div class="flex flex-col min-w-0">
+<span class="font-label-sm text-label-sm text-secondary font-bold uppercase tracking-wider">Career Advisory Hub</span>
+<div class="font-headline-md text-[1.05rem] text-primary font-semibold truncate">Dr. Elena Rostova</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant truncate">Former AI Lead @ DeepMind • Advisor</span>
+</div>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface">
+            Get personalized guidance on selecting your Senior Capstone project to maximize placement probability in top ML teams.
+          </p>
+<div class="flex flex-col gap-space-xs mt-space-xs">
+<button class="w-full inline-flex items-center justify-center gap-space-xs px-space-md py-space-sm rounded-full bg-primary hover:bg-primary-container text-on-primary font-label-lg text-label-lg shadow-sm transition-all transform hover:-translate-y-0.5" type="button">
+<span class="material-symbols-outlined text-[18px]">calendar_month</span>
+<span>Schedule 1-on-1 Mentor Review</span>
+</button>
+<button class="w-full inline-flex items-center justify-center gap-space-xs px-space-md py-space-sm rounded-full bg-surface-container-lowest hover:bg-surface-container text-primary font-label-lg text-label-lg shadow-sm transition-all" type="button">
+<span class="material-symbols-outlined text-[18px] text-secondary">travel_explore</span>
+<span>Explore Matching Internships</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div></main><footer class="w-full bg-surface-container-low mt-space-xl shadow-[0_-1px_6px_rgba(0,0,0,0.02)]"><div class="max-w-7xl mx-auto px-margin py-space-xl"><div class="grid grid-cols-1 md:grid-cols-4 gap-space-lg pb-space-lg"><div class="flex flex-col gap-space-sm"><div class="flex items-center gap-space-xs"><img alt="Career Fit AI Logo" class="h-6 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrDEAqCDYoOANWY9gRGIcZ709oJ-F9tha538XlQ5eeyweaGYwYoRZOY6g2ilVF7JY0eWyMjBJ5SmLh6NSX37e9tLhPu3m4VsDtCb2s77B0mmAjDFB0EXDf-LGq_fYN8mcdncLLJ6yV4XnGnvrZS2paIwwHXchIaEXlMGznNu3cXADjKEv5StOVJSMW3GJxF96BbpeXpBcdEObMyiYSjY8w1XchjjVMnXL-rtQ-m4qcY4"/><span class="font-headline-md text-headline-md text-primary tracking-tight">Career Fit AI</span></div><p class="font-body-sm text-body-sm text-on-surface-variant">Data-driven vocational intelligence helping university students align cognitive skills, academic background, and industry demand with high-probability career paths.</p></div><div class="flex flex-col gap-space-xs"><span class="font-label-lg text-label-lg text-on-surface font-semibold mb-space-xs">Platform Links</span><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="home" href="#">Home Overview</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="assessment" href="#">Skill Assessment</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="dashboard" href="#">Career Metrics Dashboard</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="top-recommendations" href="#">Personalized Recommendations</a></div><div class="flex flex-col gap-space-xs"><span class="font-label-lg text-label-lg text-on-surface font-semibold mb-space-xs">ML Model Architecture</span><div class="font-body-sm text-body-sm text-on-surface-variant flex flex-col gap-1"><span>Engine: Ensemble Random Forest</span><span>Calibration: Cross-Entropy Softmax</span><span>Dataset: O*NET 28.0 + Academic Metrics</span><span>Accuracy Benchmark: 94.6% Test Fit</span></div></div><div class="flex flex-col gap-space-xs"><span class="font-label-lg text-label-lg text-on-surface font-semibold mb-space-xs">Academic Consortium</span><p class="font-body-sm text-body-sm text-on-surface-variant">Developed in collaboration with university career placement centers and institutional research advisors. Certified FERPA & SOC-2 Compliant.</p><div class="flex flex-wrap gap-space-xs mt-space-xs"><span class="px-space-xs py-0.5 rounded-full bg-surface-container font-label-sm text-label-sm text-on-surface-variant">FERPA Protected</span><span class="px-space-xs py-0.5 rounded-full bg-surface-container font-label-sm text-label-sm text-on-surface-variant">SOC2 Type II</span></div></div></div><div class="pt-space-md flex flex-col sm:flex-row items-center justify-between gap-space-sm font-label-sm text-label-sm text-on-surface-variant"><p>© 2025 Career Fit AI Systems Inc. All rights reserved.</p><div class="flex items-center gap-space-md"><a class="hover:text-on-surface transition-colors" href="#">Student Privacy Policy</a><a class="hover:text-on-surface transition-colors" href="#">Algorithmic Fairness</a><a class="hover:text-on-surface transition-colors" href="#">Terms of Guidance</a></div></div></div></footer></body></html>
